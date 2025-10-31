@@ -1,0 +1,307 @@
+    body {
+      margin: 0;
+      background: #000000;
+      color: white;
+      font-family:Forum, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 100vh;
+      padding: 20px;
+      box-sizing: border-box;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Logo superior derecha */
+    .logo-container {
+      position: absolute;
+      top: 11px;
+      right: 5px;
+      z-index: 100;
+    }
+    
+    .logo-container1 {
+      position: absolute;
+      top: 40px;
+      left: 300px;
+      z-index: 100;
+    }
+
+
+    .logo-container img,
+.logo-container1 img {
+  animation: logoColorCycle 6s linear infinite;
+  transition: filter 0.3s ease;
+}
+      .glow-img {
+        width: 103px;
+        height: auto;
+        filter: drop-shadow(0 0 10px #f600ff) drop-shadow(0 0 20px #ff00c3) drop-shadow(0 0 30px #bb00ff);
+      }
+
+      .glow-img-1 {
+        width: 81px;
+        height: auto;
+        filter: drop-shadow(0 0 10px #f600ff) drop-shadow(0 0 20px #ff00c3) drop-shadow(0 0 30px #bb00ff);
+      }
+      
+    @keyframes pulseGlow {
+      0%, 100% {
+        filter:
+          drop-shadow(0 0 10px #6e00ff)
+          drop-shadow(0 0 20px #ff0000)
+          drop-shadow(0 0 30px #ff00ba);
+      }
+      50% {
+        filter:
+          drop-shadow(0 0 15px #00ffff)
+          drop-shadow(0 0 25px #00ffff)
+          drop-shadow(0 0 35px #00ffff);
+      }
+    }
+
+   /* Título con parpadeo y tamaño menor */
+    h1.titulo {
+      font-size: 4.3em;
+      font-weight: bold;
+      text-shadow: 0 0 2px rgba(255, 0, 0, 0), 0 0 10px #ff00a4, 0 0 20px #ff0000;
+      margin: 112px 0 30px 0;
+      text-align: center;
+      background: linear-gradient(to right, #ff0000, #ff0000);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+     /* animation: blinkGlow 1.5s infinite ease-in-out;*/
+    }
+
+    @keyframes blinkGlow {
+      0%, 100% {
+        opacity: 1;
+        text-shadow: 0 0 15px #ff00e2, 0 0 25px #001df8;
+      }
+      50% {
+        opacity: 0.5;
+        text-shadow: 0 0 5px #00f9ff;
+      }
+    }
+    /* Barra de navegación a pag, oficial con íconos */
+nav.navbar1 {
+  position: absolute;
+  top: 50px;
+  bottom: 600px;
+  left: 10%;
+  transform: translateX(-50%);
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  width: 15%;
+  max-width: 900px;
+  padding: 15px 25px;
+  gap: 0px;
+  border-radius: 40px;
+  background-color: #000000; /* Fondo blanco fijo */
+  border: 4px solid red;
+  animation: borderColorCycle 6s linear infinite;
+  box-shadow: 0 0 20px red;
+  z-index: 100;
+}
+    /* Barra de navegación con íconos */
+nav.navbar {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  width: 90%;
+  max-width: 900px;
+  padding: 15px 25px;
+  gap: 30px;
+  border-radius: 40px;
+  background-color: #000000; /* Fondo blanco fijo */
+  border: 4px solid red;
+  animation: borderColorCycle 6s linear infinite;
+  box-shadow: 0 0 20px red;
+  z-index: 100;
+}
+
+nav.navbar a,
+    nav.navbar1 a{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1rem;
+  color: red;
+  animation: textColorCycle 6s linear infinite;
+}
+
+nav.navbar a .icon {
+  font-size: 1.5rem;
+  margin-bottom: 4px;
+  animation: iconColorCycle 6s linear infinite;
+}
+nav.navbar1 a .icon {
+  font-size: 1.5rem;
+  margin-bottom: -10px;
+  animation: iconColorCycle 6s linear infinite;
+}
+/* Animaciones */
+@keyframes borderColorCycle {
+  0%   { border-color: red; box-shadow: 0 0 15px red; }
+  20%  { border-color: orange; box-shadow: 0 0 15px orange; }
+  40%  { border-color: yellow; box-shadow: 0 0 15px yellow; }
+  60%  { border-color: lime; box-shadow: 0 0 15px lime; }
+  80%  { border-color: cyan; box-shadow: 0 0 15px cyan; }
+  100% { border-color: red; box-shadow: 0 0 15px red; }
+}
+
+@keyframes textColorCycle {
+  0%   { color: red; }
+  20%  { color: orange; }
+  40%  { color: yellow; }
+  60%  { color: lime; }
+  80%  { color: cyan; }
+  100% { color: red; }
+}
+
+@keyframes iconColorCycle {
+  0%   { color: red; }
+  20%  { color: orange; }
+  40%  { color: yellow; }
+  60%  { color: lime; }
+  80%  { color: cyan; }
+  100% { color: red; }
+}
+@keyframes logoColorCycle {
+  0%   { filter: drop-shadow(0 0 10px red); }
+  20%  { filter: drop-shadow(0 0 10px orange); }
+  40%  { filter: drop-shadow(0 0 10px yellow); }
+  60%  { filter: drop-shadow(0 0 10px lime); }
+  80%  { filter: drop-shadow(0 0 10px cyan); }
+  100% { filter: drop-shadow(0 0 10px red); }
+}
+
+    /* Carrusel */
+    .carousel {
+      width: 400px;
+      height: 300px;
+      transform-style: preserve-3d;
+      animation: rotate 180s infinite linear;
+      position: relative;
+      margin-bottom: 70px;
+    }
+
+    .carousel-item {
+      position: absolute;
+      width: 400px;
+      height: 300px;
+      transition: transform 3.9s;
+      cursor: pointer;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    }
+
+    .carousel-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    @keyframes rotate {
+      from { transform: rotateY(0deg); }
+      to { transform: rotateY(360deg); }
+    }
+
+    /* Overlay de imagen ampliada */
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      backdrop-filter: blur(8px);
+      background-color: rgba(0, 0, 0, 0.8);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 10000;
+    }
+
+    .overlay img {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 20px;
+      box-shadow: 0 0 30px rgba(0, 255, 230, 0.3);
+      animation: zoomIn 0.3s ease;
+    }
+
+    @keyframes zoomIn {
+      from { transform: scale(0.7); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    /* Adaptación para dispositivos móviles */
+    @media (max-width: 480px) {
+      .carousel {
+        width: 300px;
+        height: 225px;
+      }
+
+      nav.navbar {
+        width: 90%;
+        padding: 8px 0;
+      }
+
+      nav.navbar a .icon {
+        font-size: 1.5rem;
+      }
+
+      h1.titulo {
+        font-size: 2em;
+        margin: 60px 0 20px 0;
+      }
+    }
+/* 🔹 Estilos del overlay */
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .overlay img {
+      max-width: 80%;
+      max-height: 80%;
+      border-radius: 10px;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+    }
+
+    /* 🔹 Botón de cierre (tache) */
+    .overlay .close {
+      position: absolute;
+      top: 20px;
+      right: 35px;
+      font-size: 40px;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+      z-index: 1100;
+    }
+
+    .overlay .close:hover {
+      color: #ff4444;
+      transform: scale(1.2);
+    }

@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Recorrido Virtual Cetis 054</title>
+
+  <!-- FontAwesome para íconos -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    integrity="sha512-pIVdA6qfkXiyrSbR6xn0MD9DqsuVk0OJ1glCxMlsH2R2hqVtu1rMWq3f+2KG2j6CtHka2HLqQ4cw30pJhGq1yg=="
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+
+  <style>
+    body {
+      margin: 0;
+      background: #000000;
+      color: white;
+      font-family:Forum, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 100vh;
+      padding: 20px;
+      box-sizing: border-box;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Logo superior derecha */
+    .logo-container {
+      position: absolute;
+      top: 11px;
+      right: 5px;
+      z-index: 100;
+    }
+
+      .logo-container1 {
+      position: absolute;
+      top: 13px;
+      left: 5px;
+      z-index: 100;
+    }
+    .glow-img {
+      width: 103px;
+      height: auto;
+      filter:
+        drop-shadow(0 0 10px #cb00ff)
+        drop-shadow(0 0 20px rgba(255, 0, 51, 0.81))
+        drop-shadow(0 0 30px #9d0000);
+      animation: pulseGlow 3s infinite ease-in-out;
+    }
+      
+    .glow-img-1 {
+      width: 81px;
+      height: auto;
+      filter:
+        drop-shadow(0 0 10px #cb00ff)
+        drop-shadow(0 0 20px rgba(255, 0, 51, 0.81))
+        drop-shadow(0 0 30px #9d0000);
+      animation: pulseGlow 3s infinite ease-in-out;
+    }
+
+
+    @keyframes pulseGlow {
+      0%, 100% {
+        filter:
+          drop-shadow(0 0 10px #6e00ff)
+          drop-shadow(0 0 20px #ff0000)
+          drop-shadow(0 0 30px #ff00ba);
+      }
+      50% {
+        filter:
+          drop-shadow(0 0 15px #00ffff)
+          drop-shadow(0 0 25px #00ffff)
+          drop-shadow(0 0 35px #00ffff);
+      }
+    }
+
+   /* Título con parpadeo y tamaño menor */
+    h1.titulo {
+      font-size: 4.3em;
+      font-weight: bold;
+      text-shadow: 0 0 2px rgba(255, 0, 0, 0), 0 0 10px #ff00a4, 0 0 20px #ff0000;
+      margin: 112px 0 30px 0;
+      text-align: center;
+      background: linear-gradient(to right, #ff0000, #ff0000);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+     /* animation: blinkGlow 1.5s infinite ease-in-out;*/
+    }
+
+    @keyframes blinkGlow {
+      0%, 100% {
+        opacity: 1;
+        text-shadow: 0 0 15px #ff00e2, 0 0 25px #001df8;
+      }
+      50% {
+        opacity: 0.5;
+        text-shadow: 0 0 5px #00f9ff;
+      }
+    }
+
+    /* Barra de navegación con íconos */
+nav.navbar {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  width: 90%;
+  max-width: 900px;
+  padding: 15px 25px;
+  gap: 30px;
+  border-radius: 40px;
+  background-color: #000000; /* Fondo blanco fijo */
+  border: 4px solid red;
+  animation: borderColorCycle 6s linear infinite;
+  box-shadow: 0 0 20px red;
+  z-index: 100;
+}
+
+nav.navbar a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1rem;
+  color: red;
+  animation: textColorCycle 6s linear infinite;
+}
+
+nav.navbar a .icon {
+  font-size: 1.5rem;
+  margin-bottom: 4px;
+  animation: iconColorCycle 6s linear infinite;
+}
+
+/* Animaciones */
+@keyframes borderColorCycle {
+  0%   { border-color: red; box-shadow: 0 0 15px red; }
+  20%  { border-color: orange; box-shadow: 0 0 15px orange; }
+  40%  { border-color: yellow; box-shadow: 0 0 15px yellow; }
+  60%  { border-color: lime; box-shadow: 0 0 15px lime; }
+  80%  { border-color: cyan; box-shadow: 0 0 15px cyan; }
+  100% { border-color: red; box-shadow: 0 0 15px red; }
+}
+
+@keyframes textColorCycle {
+  0%   { color: red; }
+  20%  { color: orange; }
+  40%  { color: yellow; }
+  60%  { color: lime; }
+  80%  { color: cyan; }
+  100% { color: red; }
+}
+
+@keyframes iconColorCycle {
+  0%   { color: red; }
+  20%  { color: orange; }
+  40%  { color: yellow; }
+  60%  { color: lime; }
+  80%  { color: cyan; }
+  100% { color: red; }
+}
+
+
+    /* Carrusel */
+    .carousel {
+      width: 400px;
+      height: 300px;
+      transform-style: preserve-3d;
+      animation: rotate 60s infinite linear;
+      position: relative;
+      margin-bottom: 70px;
+    }
+
+    .carousel-item {
+      position: absolute;
+      width: 400px;
+      height: 300px;
+      transition: transform 0.5s;
+      cursor: pointer;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    }
+
+    .carousel-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    @keyframes rotate {
+      from { transform: rotateY(0deg); }
+      to { transform: rotateY(360deg); }
+    }
+
+    /* Overlay de imagen ampliada */
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      backdrop-filter: blur(8px);
+      background-color: rgba(0, 0, 0, 0.8);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 10000;
+    }
+
+    .overlay img {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 20px;
+      box-shadow: 0 0 30px rgba(0, 255, 230, 0.3);
+      animation: zoomIn 0.3s ease;
+    }
+
+    @keyframes zoomIn {
+      from { transform: scale(0.7); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    /* Adaptación para dispositivos móviles */
+    @media (max-width: 480px) {
+      .carousel {
+        width: 300px;
+        height: 225px;
+      }
+
+      nav.navbar {
+        width: 90%;
+        padding: 8px 0;
+      }
+
+      nav.navbar a .icon {
+        font-size: 1.5rem;
+      }
+
+      h1.titulo {
+        font-size: 2em;
+        margin: 60px 0 20px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Logo superior derecha -->
+    <div class="logo-container1"><a href="index.html">
+    <img src="imagenes/image-removebg-preview%20(1).png" alt="Logo del CETIS" class="glow-img-1" />
+  </a></div>
+    <div class="logo-container"><a href="https://cetis054.edu.mx/">
+    <img src="imagenes/LogoCetis-removebg-preview%20(1).png" alt="Logo del CETIS" class="glow-img" />
+  </a></div>
+    
+
+  <!-- Título -->
+  <h1 class="titulo">GLORIOSO 054</h1>
+
+  <!-- Carrusel -->
+  <div class="carousel">
+    <div class="carousel-item" style="transform: rotateY(0deg) translateZ(630px);">
+      <img src="imagenes/gym/" alt="Imagen 1" />
+    </div>
+    <div class="carousel-item" style="transform: rotateY(36deg) translateZ(630px);">
+      <img src="imagenes/" alt="Imagen 2" />
+    </div>
+    <div class="carousel-item" style="transform: rotateY(72deg) translateZ(630px);">
+      <img src="imagenes/" alt="Imagen 3" />
+    </div>
+    <div class="carousel-item" style="transform: rotateY(108deg) translateZ(630px);">
+      <img src="imagenes/" alt="Imagen 4" />
+    </div>
+    <div class="carousel-item" style="transform: rotateY(144deg) translateZ(630px);">
+      <img src="imagenes/" alt="Imagen 5" />
+    </div>
+    <div class="carousel-item" style="transform: rotateY(180deg) translateZ(630px);">
+      <img src="imagenes/" alt="Imagen 6" />
+    </div>
+    <div class="carousel-item" style="transform: rotateY(216deg) translateZ(630px);">
+      <img src="imagenes/" alt="Imagen 7" />
+    </div>
+    <div class="carousel-item" style="transform: rotateY(252deg) translateZ(630px);">
+      <img src="imagenes/" alt="Imagen 8" />
+    </div>
+    <div class="carousel-item" style="transform: rotateY(288deg) translateZ(630px);">
+      <img src="imagenes/" alt="Imagen 9" />
+    </div>
+      <div class="carousel-item" style="transform: rotateY(324deg) translateZ(630px);">
+      <img src="imagenes/" alt="Imagen 10" />
+    </div>
+    </div>
+  
+
+  <!-- Overlay -->
+  <div class="overlay" id="overlay">
+    <img src="#" alt="Imagen ampliada" id="expandedImg" />
+  </div>
+
+  <!-- Barra de navegación con íconos -->
+  <nav class="navbar">
+  <a href="AreaV.html">
+    <i class="fa-solid fa-tree icon"></i>
+    Áreas Verdes
+  </a>
+  <a href="Instala.html">
+    <i class="fa-solid fa-building icon"></i>
+    Instalaciones
+  </a>
+  <a href="biblioteca.html">
+    <i class="fa-solid fa-book icon"></i>
+    Biblioteca
+  </a>
+  <a href="Salalec.html">
+    <i class="fa-solid fa-book-open icon"></i>
+    Sala de Lecturas
+  </a>
+  <a href="Gym.html">
+    <i class="fa-solid fa-dumbbell icon"></i>
+    GYM
+  </a>
+</nav>
+
+
+  <script>
+    const carousel = document.querySelector('.carousel');
+    const overlay = document.getElementById('overlay');
+    const expandedImg = document.getElementById('expandedImg');
+
+    // Pausar animación al pasar el mouse
+    carousel.addEventListener('mouseenter', () => {
+      carousel.style.animationPlayState = 'paused';
+    });
+
+    carousel.addEventListener('mouseleave', () => {
+      if (overlay.style.display === "none" || !overlay.style.display) {
+        carousel.style.animationPlayState = 'running';
+      }
+    });
+
+    // Ampliar imagen al hacer clic
+    document.querySelectorAll('.carousel-item img').forEach(img => {
+      img.addEventListener('click', () => {
+        expandedImg.src = img.src;
+        overlay.style.display = 'flex';
+        carousel.style.animationPlayState = 'paused';
+      });
+    });
+
+    // Cerrar overlay al hacer clic fuera de la imagen
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) {
+        overlay.style.display = 'none';
+        carousel.style.animationPlayState = 'running';
+        expandedImg.src = '';
+      }
+    });
+  </script>
+</body>
+</html>

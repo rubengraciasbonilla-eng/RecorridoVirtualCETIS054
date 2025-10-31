@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vista 360°</title>
+  <!-- Librerías necesarias -->
+  <!-- Usa esta versión específica de three.js compatible con Panolens -->
+  <script src="https://cdn.jsdelivr.net/gh/mrdoob/three.js@r105/build/three.min.js"></script>
+
+  <!-- Versión estable de Panolens -->
+  <script src="https://cdn.jsdelivr.net/npm/panolens@0.12.0/build/panolens.min.js"></script>
+  <style>
+    html, body {
+      margin: 0;
+      height: 100%;
+      background-color: #000;
+    }
+    #panorama {
+      width: 100%;
+      height: 100vh;
+    }
+  </style>
+</head>
+<body>
+  <div id="panorama"></div>
+
+ <script>
+  const panorama = new PANOLENS.ImagePanorama('a.jpg');
+  const viewer = new PANOLENS.Viewer({
+    container: document.querySelector('#panorama'),
+    autoRotate: true,
+    autoRotateSpeed: 0.2,
+    controlBar: true
+  });
+  viewer.add(panorama);
+</script>
+</body>
+</html>

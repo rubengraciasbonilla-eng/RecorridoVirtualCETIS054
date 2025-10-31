@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galería en 3D</title>
+    <link rel="stylesheet" href="css/estilo-galeria3d.css">
+</head>
+<body>
+    <div class="logo-container"><a href="index.html">
+        <img src="imagenes/siluetas3d/flecha.png" alt="Logo del CETIS" class="glow-img" />
+    </a></div>
+    <div class="container">
+        <div class="box" onclick="openContent('fotos360/.html','html')">
+            <img src="imagenes/siluetas3d/image-removebg-preview%20(2).png" alt="Silueta 1">
+            <p class="caption">Oficinas</p> <!-- Texto agregado aquí -->
+        </div>
+        <div class="box" onclick="openContent('fotos360/CAFE.html','html')">
+            <img src="imagenes/siluetas3d/salalect.png" alt="Silueta 2">
+            <p class="caption">Salón de Lectura</p> <!-- Texto agregado -->
+        </div>
+        <div class="box" onclick="openContent('fotos360/GYM.html','html')">
+            <img src="imagenes/siluetas3d/gym.png" alt="Silueta 3">
+            <p class="caption">Gimnasio</p> <!-- Texto agregado -->
+        </div>
+        <div class="box" onclick="openContent('fotos360/GYM.html','html')">
+            <img src="imagenes/siluetas3d/cancha.png" alt="Silueta 4">
+            <p class="caption">Cancha Deportiva</p> <!-- Texto agregado -->
+        </div>
+        <div class="box" onclick="openContent('fotos360/GYM.html','html')">
+            <img src="imagenes/siluetas3d/cafeteria.png" alt="Silueta 5">
+            <p class="caption">Cafetería</p> <!-- Texto agregado -->
+        </div>
+        <div class="box" onclick="openContent('fotos360/GYM.html','html')">
+            <img src="imagenes/siluetas3d/salonactcult.png" alt="Silueta 6">
+            <p class="caption">Salón de Actividades Culturales</p> <!-- Texto agregado -->
+        </div>
+    </div>
+
+    <div id="myModal" class="modal">
+        <span class="close" onclick="closeImage()">&times;</span>
+        <div class="modal-content">
+            <!-- Antes solo imagen -->
+            <div id="modalContainer"></div>
+        </div>
+    </div>
+
+    <script>
+        function openContent(src, type='image') {
+            const modal = document.getElementById('myModal');
+            const container = document.getElementById('modalContainer');
+
+            // Limpiamos el contenido previo
+            container.innerHTML = '';
+
+            if(type === 'image'){
+                const img = document.createElement('img');
+                img.src = src;
+                img.alt = 'Contenido';
+                container.appendChild(img);
+            } else if(type === 'html'){
+                const iframe = document.createElement('iframe');
+                iframe.src = src;
+                iframe.style.width = '100%';
+                iframe.style.height = 'auto';
+                iframe.style.border = 'none';
+                container.appendChild(iframe);
+            }
+
+            modal.style.display = 'flex';
+        }
+
+        function closeImage() {
+            const modal = document.getElementById('myModal');
+            const container = document.getElementById('modalContainer');
+            modal.style.display = 'none';
+            container.innerHTML = '';
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('myModal');
+            if(event.target == modal){
+                closeImage();
+            }
+        }
+    </script>
+</body>
+</html>
